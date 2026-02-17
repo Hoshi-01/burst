@@ -1,0 +1,28 @@
+{
+  "name": "prejuritsparta-nodejs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Low-latency Polymarket copytrade bot in pure Node.js",
+  "scripts": {
+    "start": "node src/copybot.js",
+    "start:paper": "node src/copybot.js --paper",
+    "start:live": "node src/copybot.js --live",
+    "start:redeem": "node src/redeem-worker.js",
+    "check": "node --check src/copybot.js && node --check src/redeem-worker.js",
+    "test:syntax": "npm run check",
+    "test:smoke": "node src/smoke-test.js",
+    "test": "npm run test:syntax && npm run test:smoke"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "dependencies": {
+    "@polymarket/clob-client": "^5.2.3",
+    "dotenv": "^16.4.7",
+    "ethers": "^5.7.2",
+    "minimist": "^1.2.8",
+    "undici": "^6.21.2",
+    "ws": "^8.18.0"
+  }
+}

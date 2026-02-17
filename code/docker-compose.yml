@@ -1,0 +1,15 @@
+services:
+  copybot:
+    build: .
+    container_name: polymarket-copybot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Persist trade log outside container
+      - ./trade_log.jsonl:/app/trade_log.jsonl
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
